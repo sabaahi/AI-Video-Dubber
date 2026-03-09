@@ -1,0 +1,54 @@
+general:
+  temp_dir: temp
+  output_dir: output
+  models_dir: models
+  max_threads: 8
+  gpu_enabled: true
+  log_level: INFO
+
+speech_recognition:
+  model: large-v3  # ← Whisper Large-v3
+  device: cuda
+  compute_type: float16
+  language: auto
+  beam_size: 5
+  word_timestamps: true
+  vad_filter: true
+
+translation:
+  engine: seamless  # ← Seamless M4T
+  target_language: en
+  preserve_formatting: true
+
+voice_cloning:
+  engine: coqui_xtts
+  model: tts_models/multilingual/multi-dataset/xtts_v2
+  min_clone_audio_seconds: 6
+  max_clone_audio_seconds: 30
+  speaker_segments: true
+
+tts:
+  speed_adjustment: true
+  sample_rate: 24000
+  temperature: 0.65
+  repetition_penalty: 5.0
+  top_k: 50
+  top_p: 0.85
+
+audio_mixing:
+  background_volume: 0.8
+  voice_volume: 1.0
+  normalize: true
+  target_loudness: -16.0
+  crossfade_ms: 50
+
+source_separation:
+  model: htdemucs
+  two_stems: vocals
+
+output:
+  format: mp4
+  video_codec: libx264
+  audio_codec: aac
+  audio_bitrate: 320k
+  quality: high
