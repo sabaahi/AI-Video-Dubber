@@ -32,15 +32,171 @@
 - **NVIDIA GPU** (recommended) — 6+ GB VRAM for best performance
   - CPU-only works but is 5-10x slower
 
-### Installation
+Installation Guide
+Step 1 — Install Python
 
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/ai-video-dubber.git
-cd ai-video-dubber
+Download Python from:
 
-# Run the setup script (installs everything)
-python setup.py
+https://www.python.org/downloads/
 
-# Launch the application
+During installation enable:
+
+✔ Add Python to PATH
+
+Step 2 — Install FFmpeg
+
+Download FFmpeg from:
+
+https://ffmpeg.org/download.html
+
+Add the FFmpeg bin folder to your system PATH.
+
+Step 3 — Clone the Repository
+git clone https://github.com/yourusername/AI-Video-Dubber.git
+cd AI-Video-Dubber
+Step 4 — Install Dependencies
+
+Run:
+
+install.bat
+
+This will:
+
+create a virtual environment
+
+install required Python libraries
+
+Step 5 — Start the Application
+
+Run:
+
+run.bat
+
+or
+
 python main.py
+How To Use The Application
+
+Follow these steps to dub a video:
+
+1️⃣ Launch the application
+
+Run:
+
+run.bat
+
+The graphical interface will open.
+
+2️⃣ Select a Video File
+
+Click the Browse / Select Video button and choose a video file from your computer.
+
+Supported formats typically include:
+
+MP4
+
+MKV
+
+MOV
+
+AVI
+
+3️⃣ Choose Target Language
+
+Select the language you want the video to be dubbed into.
+
+Example:
+
+English
+
+Hindi
+
+4️⃣ Start the Dubbing Process
+
+Click the Start Dubbing button.
+
+The system will perform the following steps:
+
+Extract audio from the video
+
+Convert speech to text
+
+Translate the text
+
+Generate AI speech
+
+Replace the original audio
+
+5️⃣ Wait for Processing
+
+Depending on the video length and system hardware, processing may take some time.
+
+Progress will be displayed in the application.
+
+6️⃣ Get the Dubbed Video
+
+After completion, the dubbed video will be saved automatically.
+
+The output location can be configured in:
+
+config.yaml
+Configuration
+
+The file config.yaml allows you to modify application settings such as:
+
+temporary folders
+
+output directories
+
+default language
+
+AI models
+
+Example:
+
+translation:
+  default_target: hi
+Troubleshooting
+Application does not start
+
+Make sure:
+
+Python is installed
+
+Dependencies are installed
+
+You ran install.bat
+
+Video processing fails
+
+Check that:
+
+FFmpeg is installed
+
+FFmpeg is added to system PATH
+
+GPU not detected
+
+Ensure:
+
+NVIDIA drivers are installed
+
+CUDA compatible PyTorch is installed
+
+Notes
+
+Large videos may require significant RAM and disk space.
+
+Processing time depends on video duration and system hardware.
+
+Temporary files are stored in the temp folder during processing.
+
+License
+
+This project is provided for educational and research purposes.
+
+Author
+
+Muhammad Akbar
+
+Computer Science Student
